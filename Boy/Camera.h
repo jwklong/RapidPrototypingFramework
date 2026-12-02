@@ -22,7 +22,7 @@ namespace Boy
         void tick(float timestep);
 
         //impl of cloneable
-        virtual BoyLib::Cloneable *clone(std::map<BoyLib::Cloneable*,BoyLib::Cloneable*> *cloneMap);
+        virtual Camera *clone(std::map<BoyLib::Cloneable*,BoyLib::Cloneable*> *cloneMap);
 
     public:
         float mBaseZoom;

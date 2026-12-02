@@ -93,7 +93,7 @@ BoyLib::Vector2 Camera::worldToScreen(const BoyLib::Vector2 &worldCoord, float d
     float scaleFactor = (float)screenWidth / (tanf(mFov * 0.5f) * 2.0f);
     float worldCoordDist = mDepth - depth;
 
-    BoyLib::Vector2 relativePos = getPosition() - worldCoord;
+    BoyLib::Vector2 relativePos = worldCoord - getPosition();
     BoyLib::Vector2 projectPos = (relativePos * scaleFactor) / worldCoordDist;
 
     return BoyLib::Vector2(
@@ -118,7 +118,7 @@ BoyLib::Vector2 Camera::screenToWorld(const BoyLib::Vector2 &screenCoord, float 
 
     BoyLib::Vector2 relativePos = (projectPos * worldCoordDist) / scaleFactor;
 
-    return getPosition() - relativePos;
+    return getPosition() + relativePos;
 }
 
 void Camera::tick(float timestep)
@@ -140,7 +140,7 @@ void Camera::tick(float timestep)
     }
 }
 
-BoyLib::Cloneable *Camera::clone(std::map<BoyLib::Cloneable*, BoyLib::Cloneable*> *cloneMap)
+Camera *Camera::clone(std::map<BoyLib::Cloneable*, BoyLib::Cloneable*> *cloneMap)
 {
     Camera *clone = new Camera(*this);
     if (cloneMap!=NULL)
