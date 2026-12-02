@@ -98,7 +98,7 @@ void SceneObject::setTransient(bool transient)
     mIsTransient = transient;
 }
 
-BoyLib::Cloneable *SceneObject::clone(std::map<BoyLib::Cloneable*, BoyLib::Cloneable*> *cloneMap)
+SceneObject *SceneObject::clone(std::map<BoyLib::Cloneable*, BoyLib::Cloneable*> *cloneMap)
 {
     SceneObject *clone = new SceneObject(*this);
     if (cloneMap!=NULL)

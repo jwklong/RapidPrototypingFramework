@@ -39,7 +39,7 @@ namespace Boy
         float getMinY();
 
         //impl of cloneable
-        virtual BoyLib::Cloneable *clone(std::map<BoyLib::Cloneable*,BoyLib::Cloneable*> *cloneMap);
+        virtual Scene *clone(std::map<BoyLib::Cloneable*,BoyLib::Cloneable*> *cloneMap);
         virtual void remap(std::map<Cloneable*,Cloneable*> &cloneMap);
 
     protected:

@@ -358,7 +358,7 @@ float Scene::getMinY()
     return mMinY;
 }
 
-BoyLib::Cloneable *Scene::clone(std::map<BoyLib::Cloneable*, BoyLib::Cloneable*> *cloneMap)
+Scene *Scene::clone(std::map<BoyLib::Cloneable*, BoyLib::Cloneable*> *cloneMap)
 {
     Scene* clone = new Scene(mId, false);
 

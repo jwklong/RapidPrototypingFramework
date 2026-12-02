@@ -29,28 +29,28 @@ namespace Boy
         SceneObject(const SceneObject &obj);
         virtual ~SceneObject();
 
+        virtual bool isVisible() { return mIsVisible; }
+        virtual void setVisible(bool visible);
+        virtual void setContext(Context context);
+
         virtual void draw(Graphics *g, Camera *camera);
+
+        virtual void setTransient(bool transient);
+        virtual bool isTransient() { return mIsTransient; }
 
         virtual void handleAdd(Scene *scene);
         virtual void handleRemove(Scene *scene);
 
-        bool contains(const BoyLib::Vector2 &coord);
+        virtual bool contains(const BoyLib::Vector2 &coord);
 
-        bool isVisible() { return mIsVisible; }
-        bool isTransient() { return mIsTransient; }
-
-        virtual void setContext(Context context);
-        virtual void setVisible(bool visible);
-        virtual void setTransient(bool transient);
-
-        virtual void mouseDown(Mouse *mouse, const BoyLib::Vector2 &pos, Mouse::Button theBtnNum) {}
-        virtual void mouseUp(Mouse *mouse, const BoyLib::Vector2 &pos, Mouse::Button theBtnNum) {}
-        virtual void mouseMove(Mouse *mouse, const BoyLib::Vector2 &pos) {}
         virtual void mouseEnter(Mouse *mouse) {}
         virtual void mouseLeave(Mouse *mouse) {}
+        virtual void mouseMove(Mouse *mouse, const BoyLib::Vector2 &pos) {}
+        virtual void mouseDown(Mouse *mouse, const BoyLib::Vector2 &pos, Mouse::Button theBtnNum) {}
+        virtual void mouseUp(Mouse *mouse, const BoyLib::Vector2 &pos, Mouse::Button theBtnNum) {}
 
         //impl of cloneable
-        virtual BoyLib::Cloneable *clone(std::map<BoyLib::Cloneable*,BoyLib::Cloneable*> *cloneMap);
+        virtual SceneObject *clone(std::map<BoyLib::Cloneable*,BoyLib::Cloneable*> *cloneMap);
 
         //impl of tickable
         virtual bool tick();
