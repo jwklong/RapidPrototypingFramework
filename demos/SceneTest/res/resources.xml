@@ -1,6 +1,7 @@
 <?xml version="1.0" ?>
 <ResourceManifest>
     <Resources id="common">
-        <image id="IMAGE_CHECKERED" path="res/checkered"/>
+        <image id="IMAGE_CHECKERED" path="res/checkered" />
+        <font id="FONT_MAIN" path="res/TwCenMTCondensedExtraBold52" />
     </Resources>
 </ResourceManifest>

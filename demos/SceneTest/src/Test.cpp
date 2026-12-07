@@ -7,6 +7,7 @@
 #include "CheckeredDrawable.h"
 #include "Boy/Camera.h"
 #include "Boy/Keyboard.h"
+#include "Boy/LabelGizmo.h"
 #include "Boy/SceneObject.h"
 
 Test *Test::gInstance = NULL;
@@ -66,12 +67,11 @@ void Test::loadComplete()
     objectB->setPosition(150, 0);
     mScene->addObject(objectB);
 
-    Boy::SceneObject *objectC = new Boy::SceneObject("", 0);
-    objectC->mDrawable = new CheckeredDrawable(0);
-    objectC->setPosition(50, 50);
-    objectC->mIsOverlay = true;
-    objectC->setContext(Boy::SceneObject::SCREEN_COORDS);
-    mScene->addObject(objectC);
+    mCoords = new CoordinatesGizmo("", Boy::Environment::instance()->getResourceManager()->getFont("FONT_MAIN"), 0, mScene->mCamera);
+    mCoords->setPosition(8, 0);
+    mCoords->mIsOverlay = true;
+    mCoords->setContext(Boy::SceneObject::SCREEN_COORDS);
+    mScene->addObject(mCoords);
 }
 
 void Test::update(float dt)

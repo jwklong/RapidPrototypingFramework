@@ -2,7 +2,9 @@
 
 #include "Boy/Game.h"
 #include "Boy/KeyboardListener.h"
+#include "Boy/LabelGizmo.h"
 #include "Boy/Scene.h"
+#include "CoordinatesGizmo.h"
 
 class Test : public Boy::Game, public Boy::KeyboardListener
 {
@@ -28,6 +30,7 @@ private:
     static Test* gInstance;
 
     Boy::Scene *mScene;
+    CoordinatesGizmo *mCoords;
 
     float mCameraSpeedX;
     float mCameraSpeedY;

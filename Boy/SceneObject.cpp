@@ -13,6 +13,7 @@ SceneObject::SceneObject(const std::string &id, float depth)
     mIsVisible = true;
     mScene = NULL;
     mIsOverlay = false;
+    mIsOverlay2 = false;
     mIsTransient = false;
     mBoundary = NULL;
     mContext = WORLD_COORDS;
@@ -26,6 +27,7 @@ SceneObject::SceneObject(const SceneObject &obj) : BoyLib::Positionable(obj)
     mIsVisible = obj.mIsVisible;
     mScene = NULL;
     mIsOverlay = obj.mIsOverlay;
+    mIsOverlay2 = obj.mIsOverlay2;
     mIsTransient = obj.mIsTransient;
     mContext = obj.mContext;
     mDeleteDrawableOnDestruction = obj.mDeleteDrawableOnDestruction;

@@ -137,7 +137,7 @@ int Font::getLineSpacing()
 	return (mLineSpacing>=0 ? mLineSpacing : mHeight) * mScale;
 }
 
-float Font::drawString(Graphics *g, const Boy::UString &str, float scale)
+float Font::drawString(Graphics *g, const BoyLib::UString &str, float scale)
 {
 	scale *= mScale;
 	g->pushTransform();
