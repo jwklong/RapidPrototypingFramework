@@ -26,6 +26,7 @@ Test::Test()
 
 Test::~Test()
 {
+	Boy::Environment::instance()->getMouse(0)->removeListener(mScene);
 	Boy::Environment::instance()->getKeyboard(0)->removeListener(this);
 }
 
@@ -55,6 +56,7 @@ void Test::load()
 
 void Test::loadComplete()
 {
+    Boy::Environment::instance()->getMouse(0)->addListener(mScene);
     Boy::Environment::instance()->getKeyboard(0)->addListener(this);
 
     Boy::SceneObject *objectA = new Boy::SceneObject("", 0);
@@ -67,9 +69,8 @@ void Test::loadComplete()
     objectB->setPosition(150, 0);
     mScene->addObject(objectB);
 
-    mCoords = new CoordinatesGizmo("", Boy::Environment::instance()->getResourceManager()->getFont("FONT_MAIN"), 0, mScene->mCamera);
+    mCoords = new CoordinatesGizmo("", Boy::Environment::instance()->getResourceManager()->getFont("FONT_MAIN"), 100, mScene->mCamera);
     mCoords->setPosition(8, 0);
-    mCoords->mIsOverlay = true;
     mCoords->setContext(Boy::SceneObject::SCREEN_COORDS);
     mScene->addObject(mCoords);
 }

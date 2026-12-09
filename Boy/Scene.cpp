@@ -35,6 +35,11 @@ Scene::Scene(std::string id, bool createSim)
     {
         mSimulation = NULL;
     }
+
+    for (int i=0 ; i<MOUSE_COUNT_MAX ; i++)
+    {
+        mObjectUnderMouse[i] = NULL;
+    }
 }
 
 Scene::~Scene()
@@ -121,7 +126,7 @@ SceneObject *Scene::getObjectById(const std::string &id)
 
 SceneObject *Scene::getObjectAt(const BoyLib::Vector2 &screenPos)
 {
-    SceneObject* bestMatch = nullptr;
+    SceneObject* bestMatch = NULL;
 
     for (int i = 0; i < mObjects.size(); i++)
     {
@@ -248,7 +253,7 @@ void Scene::ensureCameraInBounds(bool ignoreAutobounds)
     }
 
     // zoom aaah
-    BoyLib::Vector2 worldMin = mCamera->screenToWorld(BoyLib::Vector2(0.0f, 0.0f), 1.0f);
+    BoyLib::Vector2 worldMin = mCamera->screenToWorld(BoyLib::Vector2(0.0f, 0.0f), 0.0f);
     BoyLib::Vector2 worldMax = mCamera->screenToWorld(BoyLib::Vector2(graphics->getWidth(), graphics->getHeight()), 1.0f);
     float baseZoom = mCamera->mBaseZoom;
     float currentZoom = mCamera->getZoom();
@@ -439,5 +444,81 @@ void Scene::bubbleSortPass()
             mObjects[i + 1] = mObjects[i];
             mObjects[i] = addedObject;
         }
+    }
+}
+
+void Scene::mouseMove(Mouse *mouse)
+{
+    BoyLib::Vector2 mousePos = mouse->getPosition();
+    int mouseId = mouse->getId();
+    SceneObject *hitObject = getObjectAt(mousePos);
+    SceneObject *prevObject = mObjectUnderMouse[mouseId];
+
+    if (hitObject != NULL)
+    {
+        if (hitObject == prevObject)
+        {
+            hitObject->mouseMove(mouse, mCamera->screenToWorld(mousePos, hitObject->mDepth));
+        }
+        else
+        {
+            if (prevObject != NULL)
+            {
+                prevObject->mouseLeave(mouse);
+            }
+            hitObject->mouseEnter(mouse);
+            mObjectUnderMouse[mouseId] = hitObject;
+        }
+    }
+    else if (prevObject != NULL)
+    {
+        prevObject->mouseLeave(mouse);
+        mObjectUnderMouse[mouseId] = NULL;
+    }
+}
+
+void Scene::mouseButtonDown(Mouse *mouse, Mouse::Button button)
+{
+    BoyLib::Vector2 mousePos = mouse->getPosition();
+    int mouseId = mouse->getId();
+    SceneObject *hitObject = getObjectAt(mousePos);
+    SceneObject *prevObject = mObjectUnderMouse[mouseId];
+
+    if (prevObject != hitObject) {
+        if (prevObject != NULL) {
+            prevObject->mouseLeave(mouse);
+        }
+        this->mObjectUnderMouse[mouseId] = hitObject;
+        if (hitObject != NULL) {
+            hitObject->mouseEnter(mouse);
+        }
+    }
+
+    if (hitObject != NULL)
+    {
+        hitObject->mouseDown(mouse, mCamera->screenToWorld(mousePos, hitObject->mDepth), button);
+    }
+}
+
+void Scene::mouseButtonUp(Mouse *mouse, Mouse::Button button)
+{
+    BoyLib::Vector2 mousePos = mouse->getPosition();
+    int mouseId = mouse->getId();
+    SceneObject *hitObject = getObjectAt(mousePos);
+    SceneObject *prevObject = mObjectUnderMouse[mouseId];
+
+    if (prevObject != hitObject) {
+        if (prevObject != NULL) {
+            prevObject->mouseLeave(mouse);
+        }
+        this->mObjectUnderMouse[mouseId] = hitObject;
+        if (hitObject != NULL) {
+            hitObject->mouseEnter(mouse);
+        }
+    }
+
+    if (hitObject != NULL)
+    {
+        hitObject->mouseUp(mouse, mCamera->screenToWorld(mousePos, hitObject->mDepth), button);
     }
 }

@@ -211,9 +211,9 @@ void NetworkInterface::upload(const std::string &url, const std::string &localFi
     CURL* curl = curl_easy_init();
     
     // no idea what this does but its in the code so
-    curl_slist* customHeaders = curl_slist_append(nullptr, "Expect:");
+    curl_slist* customHeaders = curl_slist_append(NULL, "Expect:");
 
-    if (curl != nullptr)
+    if (curl != NULL)
     {
         curl_easy_setopt(curl, CURLOPT_URL, url.c_str());
         curl_easy_setopt(curl, CURLOPT_HTTPPOST, formPost);

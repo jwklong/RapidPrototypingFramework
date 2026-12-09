@@ -4,9 +4,12 @@
 #include <string>
 #include <vector>
 #include <algorithm>
+
+#include "Environment.h"
 #include "BoyLib/Cloneable.h"
 #include "PhysBoy/World.h"
 #include "Graphics.h"
+#include "MouseListener.h"
 #include "SceneListener.h"
 
 namespace Boy
@@ -14,7 +17,7 @@ namespace Boy
     class Camera;
     class SceneObject;
 
-    class Scene : public BoyLib::Cloneable
+    class Scene : public BoyLib::Cloneable, public MouseListener
     {
     public:
         Scene(std::string id, bool createSim);
@@ -41,6 +44,14 @@ namespace Boy
         //impl of cloneable
         virtual Scene *clone(std::map<BoyLib::Cloneable*,BoyLib::Cloneable*> *cloneMap);
         virtual void remap(std::map<Cloneable*,Cloneable*> &cloneMap);
+        
+        //impl of mouselistener
+        virtual void mouseMove(Mouse *mouse);
+        virtual void mouseButtonDown(Mouse *mouse, Mouse::Button button);
+        virtual void mouseButtonUp(Mouse *mouse, Mouse::Button button);
+        virtual void mouseWheel(Mouse *mouse, int wheelDelta) {};
+        virtual void mouseEnter(Mouse *mouse) {};
+        virtual void mouseLeave(Mouse *mouse) {};
 
     protected:
         void bubbleSortPass();
@@ -67,5 +78,7 @@ namespace Boy
 
         Color mBackgroundColor;
         SceneListener *mListener;
+
+        SceneObject *mObjectUnderMouse[MOUSE_COUNT_MAX];
     };
 }

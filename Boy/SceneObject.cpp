@@ -76,13 +76,21 @@ void SceneObject::handleRemove(Scene *scene)
     mScene = NULL;
 }
 
-bool SceneObject::contains(const BoyLib::Vector2 &coord)
-{
-    if (mBoundary != NULL)
+bool SceneObject::contains(const BoyLib::Vector2 &coord) {
+    if (mBoundary == NULL)
     {
-        return mBoundary->contains(rotate(coord - getPosition(), getAnchor()->getPosition(), -getRotation()));
+        return false;
     }
-    return false;
+
+    BoyLib::Vector2 pos = mContext == WORLD_COORDS ? getPosition() - coord : coord - getPosition();
+
+    float rotation = getRotation();
+    if (rotation != 0.0f)
+    {
+        pos = rotate(pos, rotation);
+    }
+
+    return mBoundary->contains(pos);
 }
 
 void SceneObject::setContext(Context context)

@@ -51,8 +51,6 @@ namespace BoyLib
         void preRotateDegrees(float degrees) { preRotate(deg2rad(degrees)); };
         void preRotateDegrees(float degrees, const Vector2 &vec) { preRotate(deg2rad(degrees), vec); };
 
-        void debug() const { printf("(%f,%f,%f,%f,%f,%f)", mMatrix[0][0], mMatrix[1][0], mMatrix[0][1], mMatrix[1][1], mMatrix[0][2], mMatrix[1][2]); };
-
     private:
         std::array<std::array<float, 3>, 3> mMatrix;
     };

@@ -101,7 +101,7 @@ void LabelGizmo::draw(Graphics *g, float x, float y)
     for (size_t i = 0; i < mLines.size(); ++i)
     {
         BoyLib::UString line = mLines[i];
-        float lineWidth = mFont->getStringWidth(line);
+        float lineWidth = mFont->getStringWidth(line) * mScale;
 
         float xOffset = 0.0f;
         if (mAlignmentH == 1)
@@ -180,7 +180,6 @@ void LabelGizmo::updateText() {
             }
         }
 
-        // Unmatched or missing parameter: emit literal '{' (asc_5D1C44)
         mFormattedText.append(BoyLib::UString("{"));
     }
 
